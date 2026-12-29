@@ -805,11 +805,11 @@ dialog.rank-details-dialog .rd-logo{
 <div id="items"></div>
 <div class="line"><b>Total</b><b id="total"></b></div>
 <div class="checkout-box">
-  <p class="mute" style="margin:12px 0 8px">Checkout opens a private purchase ticket for staff (Main role). Link Discord with <code>/linkstore</code> or <code>!linkstore</code> in Discord, then paste the code below.</p>
-  <label for="linkCode">Discord link code</label>
-  <input id="linkCode" maxlength="12" placeholder="e.g. A1B2C3" autocomplete="off" style="width:100%;margin:6px 0 10px;padding:10px 12px;border-radius:10px;border:1px solid #3d2a5c;background:#0e0a16;color:#e8dff8">
+  <p class="mute" style="margin:12px 0 8px">Connect Discord once, then checkout opens a private purchase ticket for the Main role.</p>
+  <div id="discordStatus" style="margin:10px 0;font-size:13px"></div>
+  <button type="button" class="pri" id="discordConnectBtn" style="width:100%;margin-bottom:10px;background:linear-gradient(180deg,#5865F2,#4752C4)!important;color:#fff!important">Connect Discord</button>
   <p class="mute" id="checkoutStatus" style="min-height:1.2em"></p>
-  <button class="pri" id="checkoutBtn" style="width:100%">Checkout — open Discord ticket</button>
+  <button class="pri" id="checkoutBtn" style="width:100%">Checkout — open ticket</button>
 </div>
 </dialog>
 <dialog id="about"><button class="close" aria-label="Close">×</button><h2>About AzurSMP</h2><div class="legal-copy">
@@ -846,6 +846,9 @@ const IP = "azursmp.net";
 const BOT_API_URL = localStorage.getItem("azur_bot_api") || "http://78.154.103.52:12619";
 // Optional: same value as WEBHOOK_SECRET in bot .env (leave "" if you only use link codes)
 const BOT_API_SECRET = localStorage.getItem("azur_bot_secret") || "";
+// Discord OAuth (Application → OAuth2 → Client ID). Redirect must match Developer Portal exactly.
+const DISCORD_CLIENT_ID = localStorage.getItem("azur_discord_client_id") || "YOUR_DISCORD_CLIENT_ID";
+const DISCORD_REDIRECT_URI = localStorage.getItem("azur_discord_redirect") || "https://azuriffy.github.io/AzurSMP-Web/discord-callback.html";
 const DISCORD = "https://discord.gg/APfdaetaG4";
 const EMAIL = "support@azursmp.net";
 const SALE_ENDS = "2000-01-01T00:00:00Z";
@@ -881,6 +884,8 @@ const PRODUCTS = [
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const LOGO = $(".brand img").src;
 let cat = "ranks", currency = "USD", cart = [], user = "", platform = "java", billing = "monthly", page = "shop";
+let discordUser = null;
+try { discordUser = JSON.parse(localStorage.getItem("azur_discord") || "null"); } catch (e) { discordUser = null; }
 
 function showPage(name) {
   page = name || "shop";
@@ -1145,6 +1150,41 @@ for (let i = 0; i < 36; i++) {
 }
 
 
+
+function saveDiscord(u) {
+  discordUser = u;
+  if (u) localStorage.setItem("azur_discord", JSON.stringify(u));
+  else localStorage.removeItem("azur_discord");
+  updateDiscordUI();
+}
+function updateDiscordUI() {
+  const el = document.getElementById("discordStatus");
+  const btn = document.getElementById("discordConnectBtn");
+  if (!el || !btn) return;
+  if (discordUser && discordUser.discord_id) {
+    const name = discordUser.global_name || discordUser.username || discordUser.discord_id;
+    el.innerHTML = `Connected as <strong>${name}</strong> <button type="button" id="discordDisconnect" style="margin-left:8px;background:transparent;border:1px solid #4a3568;color:#c8bce0;padding:4px 10px;border-radius:8px;cursor:pointer">Disconnect</button>`;
+    btn.style.display = "none";
+    document.getElementById("discordDisconnect")?.addEventListener("click", () => saveDiscord(null));
+  } else {
+    el.textContent = "Not connected to Discord.";
+    btn.style.display = "";
+  }
+}
+function startDiscordOAuth() {
+  if (!DISCORD_CLIENT_ID || DISCORD_CLIENT_ID === "YOUR_DISCORD_CLIENT_ID") {
+    alert("Set DISCORD_CLIENT_ID in the store script (Discord Developer Portal → OAuth2 → Client ID).");
+    return;
+  }
+  const params = new URLSearchParams({
+    client_id: DISCORD_CLIENT_ID,
+    redirect_uri: DISCORD_REDIRECT_URI,
+    response_type: "code",
+    scope: "identify",
+    prompt: "consent",
+  });
+  location.href = "https://discord.com/api/oauth2/authorize?" + params.toString();
+}
 async function submitCheckout() {
   const status = $("#checkoutStatus");
   const btn = $("#checkoutBtn");
@@ -1157,15 +1197,14 @@ async function submitCheckout() {
     $("#login").showModal();
     return;
   }
-  const code = ($("#linkCode").value || "").trim();
-  if (!code) {
-    status.textContent = "Enter the code from /linkstore in Discord.";
+  if (!discordUser || !discordUser.discord_id) {
+    status.textContent = "Connect Discord first (Authorize button above).";
     return;
   }
   btn.disabled = true;
   status.textContent = "Creating purchase ticket…";
   const payload = {
-    link_code: code,
+    discord_id: discordUser.discord_id,
     minecraft_ign: user,
     platform: platform,
     items: cart.map(c => ({ name: c.name, price: c.price, qty: 1, qtyLabel: c.qtyLabel })),
@@ -1182,23 +1221,23 @@ async function submitCheckout() {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok) {
-      const err = data.error || res.statusText || "request failed";
-      status.textContent = "Could not open ticket: " + err;
+      status.textContent = "Could not open ticket: " + (data.error || res.statusText || "failed");
       btn.disabled = false;
       return;
     }
     cart = [];
     render();
     status.innerHTML = data.url
-      ? `Ticket created: <a href="${data.url}" target="_blank" rel="noreferrer">open in Discord</a>`
+      ? `Ticket created — <a href="${data.url}" target="_blank" rel="noreferrer">open in Discord</a>`
       : "Ticket created — check Discord.";
-    $("#linkCode").value = "";
   } catch (e) {
     status.textContent = "Network error — is the bot online? " + (e.message || e);
     btn.disabled = false;
   }
 }
 document.getElementById("checkoutBtn")?.addEventListener("click", submitCheckout);
+document.getElementById("discordConnectBtn")?.addEventListener("click", startDiscordOAuth);
+updateDiscordUI();
 
 showPage("shop");
 render();
