@@ -884,6 +884,13 @@ const PRODUCTS = [
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const LOGO = $(".brand img").src;
 let cat = "ranks", currency = "USD", cart = [], user = "", platform = "java", billing = "monthly", page = "shop";
+try {
+  const savedCart = JSON.parse(localStorage.getItem("azur_cart") || "[]");
+  if (Array.isArray(savedCart) && savedCart.length) cart = savedCart;
+} catch (e) {}
+function persistCart() {
+  try { localStorage.setItem("azur_cart", JSON.stringify(cart)); } catch (e) {}
+}
 let discordUser = null;
 try { discordUser = JSON.parse(localStorage.getItem("azur_discord") || "null"); } catch (e) { discordUser = null; }
 
@@ -1120,12 +1127,12 @@ else if (d.qty) { spawnerQty[Number(d.qty)] = Number(d.value); render(); }
     const qty = p.type === "spawner" ? (spawnerQty[Number(d.add)] || 16) : 1;
     const multiplier = qty / 16;
     const total = p.type === "spawner" ? Math.round(p.price * multiplier * (multiplier===2 ? 0.90 : multiplier===4 ? 0.80 : multiplier===8 ? 0.70 : 1)*100)/100 : p.price;
-    cart.push({name:p.name,price:p.cat==="ranks" && billing==="lifetime" ? Math.round(p.price*11*100)/100 : total,qtyLabel:p.type==="spawner"?`${qty} spawners`:p.cat==="ranks"?(billing==="monthly"?"monthly subscription":"lifetime · one-time"):"one-time"});
+    cart.push({name:p.name,price:p.cat==="ranks" && billing==="lifetime" ? Math.round(p.price*11*100)/100 : total,qtyLabel:p.type==="spawner"?`${qty} spawners`:p.cat==="ranks"?(billing==="monthly"?"monthly subscription":"lifetime · one-time"):"one-time"}); persistCart();
     const rd = document.getElementById("rankDetails");
     if (rd && rd.open) rd.close();
     render();
   }
-  else if (d.remove !== undefined) { cart.splice(Number(d.remove),1); render(); }
+  else if (d.remove !== undefined) { cart.splice(Number(d.remove),1); persistCart(); render(); }
   else if (d.open) $("#"+d.open).showModal();
   else if (d.p) { platform=d.p; $$('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b===t)); }
   else if (t.classList.contains("close")) t.closest("dialog").close();
@@ -1216,16 +1223,23 @@ async function submitCheckout() {
     currency: currency || "USD",
     items_b64: itemsB64,
   });
-  // keep cart until we leave; clear after building URL
   const url = BOT_API_URL.replace(/\/$/, "") + "/purchase/nav?" + params.toString();
-  cart = [];
   try { localStorage.setItem("azur_last_checkout", itemsJson); } catch (e) {}
-  render();
+  // Do NOT clear cart here — only clear after successful ticket (?checkout=ok)
   location.href = url;
 }
 document.getElementById("checkoutBtn")?.addEventListener("click", submitCheckout);
 document.getElementById("discordConnectBtn")?.addEventListener("click", startDiscordOAuth);
 
+(function clearCartAfterSuccess() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("checkout") === "ok") {
+    cart = [];
+    try { localStorage.removeItem("azur_cart"); } catch (e) {}
+    const clean = location.pathname + location.hash;
+    history.replaceState(null, "", clean);
+  }
+})();
 (function absorbDiscordFromQuery() {
   const q = new URLSearchParams(location.search);
   const id = q.get("discord_id");

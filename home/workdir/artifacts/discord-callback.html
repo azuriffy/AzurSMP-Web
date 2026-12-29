@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connecting Discord — AzurSMP</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;
+    background:#0b0714;color:#e8dff8}
+  .card{max-width:420px;padding:28px 24px;border-radius:16px;border:1px solid #3d2a5c;
+    background:linear-gradient(165deg,#1a1228,#0f0b18);text-align:center}
+  h1{font-size:1.25rem;margin:0 0 10px}
+  p{color:#a898c8;font-size:14px;line-height:1.5}
+  a{color:#5eead4}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Connecting Discord…</h1>
+  <p>Finishing login — you will be redirected.</p>
+</div>
+<script>
+(function () {
+  var BOT_API = localStorage.getItem("azur_bot_api") || "http://78.154.103.52:12619";
+  var home = location.pathname.indexOf("AzurSMP-Web") >= 0
+    ? "https://azuriffy.github.io/AzurSMP-Web/"
+    : (location.origin + location.pathname.replace(/[^/]+$/, ""));
+  var params = new URLSearchParams(location.search);
+  var err = params.get("error");
+  var code = params.get("code");
+  if (err) {
+    document.querySelector("h1").textContent = "Cancelled";
+    document.querySelector("p").innerHTML = "Discord login was cancelled. <a href=\"" + home + "\">Back to store</a>";
+    return;
+  }
+  if (!code) {
+    document.querySelector("h1").textContent = "Missing code";
+    document.querySelector("p").innerHTML = "No code from Discord. <a href=\"" + home + "\">Back to store</a>";
+    return;
+  }
+  // Full-page navigation to the bot (works from HTTPS pages; fetch to HTTP is blocked)
+  var url = BOT_API.replace(/\/$/, "") + "/oauth/complete?code=" + encodeURIComponent(code)
+    + "&return=" + encodeURIComponent(home);
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
