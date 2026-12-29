@@ -517,6 +517,121 @@ dialog.rank-details-dialog .rd-logo{
   flex:0 0 auto;
 }
 
+
+/* ===== Fix: Details always fully visible on keys & bundles ===== */
+#products.key-grid .product[data-cat="keys"]{
+  overflow:visible;
+  min-height:180px;
+}
+#products.key-grid .product[data-cat="keys"] .buy{
+  grid-column:2;
+  grid-row:2;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:flex-end !important;
+  gap:8px !important;
+  padding:0 16px 16px !important;
+  border:0 !important;
+  min-width:0;
+  overflow:visible;
+}
+#products.key-grid .product[data-cat="keys"] .buy .price{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#products.key-grid .product[data-cat="keys"] .product-actions{
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  gap:8px !important;
+  width:100% !important;
+}
+#products.key-grid .product[data-cat="keys"] .product-actions .add{
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  width:auto !important;
+  margin:0 !important;
+}
+#products.key-grid .product[data-cat="keys"] .product-actions .details{
+  flex:0 0 auto !important;
+  min-width:84px !important;
+  padding:10px 14px !important;
+  background:#1a1328 !important;
+  border:1px solid #7b5cb0 !important;
+  color:#f0e6ff !important;
+  font-size:13px !important;
+  font-weight:700 !important;
+  white-space:nowrap !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+}
+
+/* Bundles: wider buy column + stacked actions */
+.product[data-cat="bundles"]{
+  grid-template-columns:minmax(0,1fr) 200px !important;
+  overflow:visible;
+}
+.product[data-cat="bundles"] .buy{
+  grid-column:2;
+  grid-row:2;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:center !important;
+  gap:8px !important;
+  padding:16px 14px !important;
+  min-width:0;
+  overflow:visible;
+}
+.product[data-cat="bundles"] .product-actions{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+  width:100% !important;
+}
+.product[data-cat="bundles"] .product-actions .add{
+  width:100% !important;
+  margin:0 !important;
+}
+.product[data-cat="bundles"] .product-actions .details{
+  width:100% !important;
+  min-width:0 !important;
+  padding:10px 14px !important;
+  background:#1a1328 !important;
+  border:1px solid #7b5cb0 !important;
+  color:#f0e6ff !important;
+  font-size:13px !important;
+  font-weight:700 !important;
+  white-space:nowrap !important;
+  text-align:center;
+}
+
+@media(max-width:760px){
+  .product[data-cat="bundles"]{
+    grid-template-columns:minmax(0,1fr) 160px !important;
+  }
+}
+@media(max-width:520px){
+  .product[data-cat="bundles"]{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .product[data-cat="bundles"] .buy{
+    grid-column:1 !important;
+    grid-row:3 !important;
+    border-left:0 !important;
+    border-top:1px solid #39264f !important;
+    flex-direction:row !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+  }
+  .product[data-cat="bundles"] .product-actions{
+    flex-direction:row !important;
+    flex:1;
+  }
+}
+
 </style>
 </head>
 <body>
