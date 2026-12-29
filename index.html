@@ -805,11 +805,11 @@ dialog.rank-details-dialog .rd-logo{
 <div id="items"></div>
 <div class="line"><b>Total</b><b id="total"></b></div>
 <div class="checkout-box">
-  <p class="mute" style="margin:12px 0 8px">Connect Discord once, then checkout opens a private purchase ticket for the Main role.</p>
-  <div id="discordStatus" style="margin:10px 0;font-size:13px"></div>
-  <button type="button" class="pri" id="discordConnectBtn" style="width:100%;margin-bottom:10px;background:linear-gradient(180deg,#5865F2,#4752C4)!important;color:#fff!important">Connect Discord</button>
+  <p class="mute" style="margin:12px 0 8px">Sign in with Discord, then checkout. Staff get a private purchase ticket automatically.</p>
+  <div id="discordStatus" style="margin:10px 0;font-size:13px;color:#c8bce0"></div>
+  <button type="button" class="pri" id="discordConnectBtn" style="width:100%;margin-bottom:10px;background:linear-gradient(180deg,#5865F2,#4752C4)!important;color:#fff!important;border:0">Connect Discord</button>
   <p class="mute" id="checkoutStatus" style="min-height:1.2em"></p>
-  <button class="pri" id="checkoutBtn" style="width:100%">Checkout — open ticket</button>
+  <button class="pri" id="checkoutBtn" style="width:100%">Checkout</button>
 </div>
 </dialog>
 <dialog id="about"><button class="close" aria-label="Close">×</button><h2>About AzurSMP</h2><div class="legal-copy">
@@ -844,7 +844,7 @@ dialog.rank-details-dialog .rd-logo{
 const IP = "azursmp.net";
 // Store → Discord bot webhook (POST /purchase). Set to your bot host.
 const BOT_API_URL = localStorage.getItem("azur_bot_api") || "http://78.154.103.52:12619";
-// Optional: same value as WEBHOOK_SECRET in bot .env (leave "" if you only use link codes)
+// Optional: same value as WEBHOOK_SECRET in bot .env
 const BOT_API_SECRET = localStorage.getItem("azur_bot_secret") || "";
 // Discord OAuth (Application → OAuth2 → Client ID). Redirect must match Developer Portal exactly.
 const DISCORD_CLIENT_ID = localStorage.getItem("azur_discord_client_id") || "1584559830717308941";
