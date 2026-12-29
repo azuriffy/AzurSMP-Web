@@ -228,7 +228,7 @@ footer{margin-top:34px;padding:0;border-top:1px solid #352447;background:linear-
       <p class="footer-about">Your next adventure starts here. Explore the server, meet the community and make your mark on AzurSMP.</p>
     </section>
     <section class="footer-col"><h3>Explore</h3><a href="#" onclick="document.querySelector('[data-c=\'ranks\']')?.click();return false">Ranks</a><a href="#" onclick="document.querySelector('[data-c=\'shards\']')?.click();return false">Shards</a><a href="#" onclick="document.querySelector('[data-c=\'spawners\']')?.click();return false">Spawners</a><a href="#" onclick="document.querySelector('[data-c=\'keys\']')?.click();return false">Crate keys</a><a href="#" onclick="document.querySelector('[data-c=\'bundles\']')?.click();return false">Bundles</a></section>
-    <section class="footer-col"><h3>Community</h3><a class="discord" target="_blank" rel="noreferrer">Discord community</a><a href="mailto:support@azursmp.net">Support email</a><button class="copy"><span class="copylabel">Copy server IP</span></button></section>
+    <section class="footer-col"><h3>Community</h3><a class="discord" target="_blank" rel="noreferrer">Discord community</a><a id="support" href="mailto:support@azursmp.net">Support email</a><button class="copy"><span class="copylabel">Copy server IP</span></button></section>
     <section class="footer-col"><h3>Information</h3><button data-open="about">About AzurSMP</button><button data-open="terms">Terms &amp; Conditions</button><button data-open="privacy">Privacy Policy</button></section>
   </div>
   <div class="footer-bottom"><span>© <span id="year"></span> AzurSMP. All rights reserved.</span><div class="legal-links"><a href="mailto:support@azursmp.net">Contact</a><span>Independent Minecraft server · Not affiliated with Mojang or Microsoft.</span></div></div>
@@ -373,7 +373,7 @@ $$(".copy").forEach(b => b.onclick = async () => {
   setTimeout(() => l.textContent = "Copy IP", 2000);
 });
 $$(".discord").forEach(a => a.href = DISCORD);
-$("#support").href = "mailto:" + EMAIL;
+const supportLink = $("#support"); if (supportLink) supportLink.href = "mailto:" + EMAIL;
 $(".ip").textContent = IP;
 $("#year").textContent = new Date().getFullYear();
 $("#sale").hidden = true;
