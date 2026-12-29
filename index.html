@@ -800,7 +800,18 @@ dialog.rank-details-dialog .rd-logo{
   <div class="two"><button type="button" data-p="java" aria-pressed="true">Java Edition</button><button type="button" data-p="bedrock" aria-pressed="false">Bedrock Edition</button></div>
   <form id="loginForm"><label for="name">In-game name</label><input id="name" required maxlength="16" placeholder="Enter your in-game name"><button class="pri" style="width:100%;margin-top:12px">Log in</button></form>
 </dialog>
-<dialog id="cart"><button class="close" aria-label="Close">×</button><h2>Your cart</h2><div id="items"></div><div class="line"><b>Total</b><b id="total"></b></div><button class="pri" style="width:100%" disabled>Checkout not connected yet</button></dialog>
+<dialog id="cart"><button class="close" aria-label="Close">×</button>
+<h2>Your cart</h2>
+<div id="items"></div>
+<div class="line"><b>Total</b><b id="total"></b></div>
+<div class="checkout-box">
+  <p class="mute" style="margin:12px 0 8px">Checkout opens a private purchase ticket for staff (Main role). Link Discord with <code>/linkstore</code> or <code>!linkstore</code> in Discord, then paste the code below.</p>
+  <label for="linkCode">Discord link code</label>
+  <input id="linkCode" maxlength="12" placeholder="e.g. A1B2C3" autocomplete="off" style="width:100%;margin:6px 0 10px;padding:10px 12px;border-radius:10px;border:1px solid #3d2a5c;background:#0e0a16;color:#e8dff8">
+  <p class="mute" id="checkoutStatus" style="min-height:1.2em"></p>
+  <button class="pri" id="checkoutBtn" style="width:100%">Checkout — open Discord ticket</button>
+</div>
+</dialog>
 <dialog id="about"><button class="close" aria-label="Close">×</button><h2>About AzurSMP</h2><div class="legal-copy">
 <p>Welcome to the official AzurSMP store. Browse optional ranks, shards, spawners, crate keys and bundles for your AzurSMP experience.</p>
 <p>AzurSMP is an independent Minecraft server and is not affiliated with, endorsed by, or connected to Mojang or Microsoft. For store questions or help with an order, contact <a href="mailto:support@azursmp.net">support@azursmp.net</a>.</p></div></dialog>
@@ -831,6 +842,10 @@ dialog.rank-details-dialog .rd-logo{
 <script>
 // ===== EDIT THESE =====
 const IP = "azursmp.net";
+// Store → Discord bot webhook (POST /purchase). Set to your bot host.
+const BOT_API_URL = localStorage.getItem("azur_bot_api") || "http://127.0.0.1:8080";
+// Optional: same value as WEBHOOK_SECRET in bot .env (leave "" if you only use link codes)
+const BOT_API_SECRET = localStorage.getItem("azur_bot_secret") || "";
 const DISCORD = "https://discord.gg/APfdaetaG4";
 const EMAIL = "support@azursmp.net";
 const SALE_ENDS = "2000-01-01T00:00:00Z";
@@ -1128,6 +1143,62 @@ for (let i = 0; i < 36; i++) {
   f.style.cssText = `left:${(i * 37) % 100}%;animation-duration:${9 + i % 7}s;animation-delay:-${(i * 13) % 11}s;font-size:${8 + i % 4 * 3}px`;
   document.body.append(f);
 }
+
+
+async function submitCheckout() {
+  const status = $("#checkoutStatus");
+  const btn = $("#checkoutBtn");
+  if (!cart.length) {
+    status.textContent = "Your cart is empty.";
+    return;
+  }
+  if (!user) {
+    status.textContent = "Log in with your Minecraft name first (Account).";
+    $("#login").showModal();
+    return;
+  }
+  const code = ($("#linkCode").value || "").trim();
+  if (!code) {
+    status.textContent = "Enter the code from /linkstore in Discord.";
+    return;
+  }
+  btn.disabled = true;
+  status.textContent = "Creating purchase ticket…";
+  const payload = {
+    link_code: code,
+    minecraft_ign: user,
+    platform: platform,
+    items: cart.map(c => ({ name: c.name, price: c.price, qty: 1, qtyLabel: c.qtyLabel })),
+    total: cart.reduce((s, i) => s + i.price, 0),
+    currency: currency,
+  };
+  try {
+    const headers = { "Content-Type": "application/json" };
+    if (BOT_API_SECRET) headers["Authorization"] = "Bearer " + BOT_API_SECRET;
+    const res = await fetch(BOT_API_URL.replace(/\/$/, "") + "/purchase", {
+      method: "POST",
+      headers,
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      const err = data.error || res.statusText || "request failed";
+      status.textContent = "Could not open ticket: " + err;
+      btn.disabled = false;
+      return;
+    }
+    cart = [];
+    render();
+    status.innerHTML = data.url
+      ? `Ticket created: <a href="${data.url}" target="_blank" rel="noreferrer">open in Discord</a>`
+      : "Ticket created — check Discord.";
+    $("#linkCode").value = "";
+  } catch (e) {
+    status.textContent = "Network error — is the bot online? " + (e.message || e);
+    btn.disabled = false;
+  }
+}
+document.getElementById("checkoutBtn")?.addEventListener("click", submitCheckout);
 
 showPage("shop");
 render();
