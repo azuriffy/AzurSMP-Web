@@ -1,3 +1,1 @@
-AzurSMP website refresh
-
-Upload index.html and the entire azur-assets folder to your website repository, replacing the previous versions. The legal pages are starter templates and should be reviewed against your actual business, data handling and payment setup before launch.
+Upload index.html, about.html, terms.html, privacy.html and the complete azur-assets folder to the same website root. This version includes all five store categories directly in the HTML so products remain visible even if JavaScript fails. Quantity buttons update spawner prices locally. Add to cart is only a front-end preview; connect a payment/cart provider before taking real orders.
