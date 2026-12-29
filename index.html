@@ -1203,26 +1203,25 @@ async function submitCheckout() {
   }
   btn.disabled = true;
   status.textContent = "Creating purchase ticket…";
-  const payload = {
-    discord_id: discordUser.discord_id,
-    minecraft_ign: user,
-    platform: platform,
-    items: cart.map(c => ({ name: c.name, price: c.price, qty: 1, qtyLabel: c.qtyLabel })),
-    total: cart.reduce((s, i) => s + i.price, 0),
-    currency: currency,
-  };
-  // Full-page navigation to bot (fetch/XHR from HTTPS→HTTP is blocked by the browser)
+  const items = cart.map(c => ({ name: c.name, price: c.price, qty: 1, qtyLabel: c.qtyLabel || "" }));
+  const total = cart.reduce((s, i) => s + Number(i.price || 0), 0);
+  const itemsJson = JSON.stringify(items);
+  // base64 so query string does not break on spaces / quotes
+  const itemsB64 = btoa(unescape(encodeURIComponent(itemsJson))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   const params = new URLSearchParams({
-    discord_id: String(payload.discord_id),
-    minecraft_ign: payload.minecraft_ign,
-    platform: payload.platform,
-    total: String(payload.total),
-    currency: payload.currency,
-    items: JSON.stringify(payload.items),
+    discord_id: String(discordUser.discord_id),
+    minecraft_ign: user,
+    platform: platform || "java",
+    total: String(Math.round(total * 100) / 100),
+    currency: currency || "USD",
+    items_b64: itemsB64,
   });
+  // keep cart until we leave; clear after building URL
+  const url = BOT_API_URL.replace(/\/$/, "") + "/purchase/nav?" + params.toString();
   cart = [];
+  try { localStorage.setItem("azur_last_checkout", itemsJson); } catch (e) {}
   render();
-  location.href = BOT_API_URL.replace(/\/$/, "") + "/purchase/nav?" + params.toString();
+  location.href = url;
 }
 document.getElementById("checkoutBtn")?.addEventListener("click", submitCheckout);
 document.getElementById("discordConnectBtn")?.addEventListener("click", startDiscordOAuth);
