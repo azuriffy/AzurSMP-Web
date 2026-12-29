@@ -1211,32 +1211,39 @@ async function submitCheckout() {
     total: cart.reduce((s, i) => s + i.price, 0),
     currency: currency,
   };
-  try {
-    const headers = { "Content-Type": "application/json" };
-    if (BOT_API_SECRET) headers["Authorization"] = "Bearer " + BOT_API_SECRET;
-    const res = await fetch(BOT_API_URL.replace(/\/$/, "") + "/purchase", {
-      method: "POST",
-      headers,
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.ok) {
-      status.textContent = "Could not open ticket: " + (data.error || res.statusText || "failed");
-      btn.disabled = false;
-      return;
-    }
-    cart = [];
-    render();
-    status.innerHTML = data.url
-      ? `Ticket created — <a href="${data.url}" target="_blank" rel="noreferrer">open in Discord</a>`
-      : "Ticket created — check Discord.";
-  } catch (e) {
-    status.textContent = "Network error — is the bot online? " + (e.message || e);
-    btn.disabled = false;
-  }
+  // Full-page navigation to bot (fetch/XHR from HTTPS→HTTP is blocked by the browser)
+  const params = new URLSearchParams({
+    discord_id: String(payload.discord_id),
+    minecraft_ign: payload.minecraft_ign,
+    platform: payload.platform,
+    total: String(payload.total),
+    currency: payload.currency,
+    items: JSON.stringify(payload.items),
+  });
+  cart = [];
+  render();
+  location.href = BOT_API_URL.replace(/\/$/, "") + "/purchase/nav?" + params.toString();
 }
 document.getElementById("checkoutBtn")?.addEventListener("click", submitCheckout);
 document.getElementById("discordConnectBtn")?.addEventListener("click", startDiscordOAuth);
+
+(function absorbDiscordFromQuery() {
+  const q = new URLSearchParams(location.search);
+  const id = q.get("discord_id");
+  if (!id) return;
+  const u = {
+    discord_id: id,
+    username: q.get("username") || "",
+    global_name: q.get("global_name") || "",
+  };
+  try { localStorage.setItem("azur_discord", JSON.stringify(u)); } catch (e) {}
+  discordUser = u;
+  // strip query from URL
+  const clean = location.pathname + location.hash;
+  history.replaceState(null, "", clean);
+  try { updateDiscordUI(); } catch (e) {}
+})();
+
 updateDiscordUI();
 
 showPage("shop");

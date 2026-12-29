@@ -12,63 +12,36 @@
   h1{font-size:1.25rem;margin:0 0 10px}
   p{color:#a898c8;font-size:14px;line-height:1.5}
   a{color:#5eead4}
-  .err{color:#f87171}
 </style>
 </head>
 <body>
 <div class="card">
-  <h1 id="title">Connecting Discord…</h1>
-  <p id="msg">Please wait.</p>
+  <h1>Connecting Discord…</h1>
+  <p>Finishing login — you will be redirected.</p>
 </div>
 <script>
 (function () {
-  const BOT_API = localStorage.getItem("azur_bot_api") || "http://78.154.103.52:12619";
-  const params = new URLSearchParams(location.search);
-  const code = params.get("code");
-  const err = params.get("error");
-  const title = document.getElementById("title");
-  const msg = document.getElementById("msg");
-  const back = "../index.html".replace("discord-callback.html","") || "index.html";
-  // GitHub Pages path: /AzurSMP-Web/
-  const home = location.pathname.includes("AzurSMP-Web")
-    ? "/AzurSMP-Web/"
-    : (location.pathname.replace(/[^/]+$/, "") || "/");
-
+  var BOT_API = localStorage.getItem("azur_bot_api") || "http://78.154.103.52:12619";
+  var home = location.pathname.indexOf("AzurSMP-Web") >= 0
+    ? "https://azuriffy.github.io/AzurSMP-Web/"
+    : (location.origin + location.pathname.replace(/[^/]+$/, ""));
+  var params = new URLSearchParams(location.search);
+  var err = params.get("error");
+  var code = params.get("code");
   if (err) {
-    title.textContent = "Cancelled";
-    msg.innerHTML = "Discord login was cancelled. <a href=\"" + home + "\">Back to store</a>";
+    document.querySelector("h1").textContent = "Cancelled";
+    document.querySelector("p").innerHTML = "Discord login was cancelled. <a href=\"" + home + "\">Back to store</a>";
     return;
   }
   if (!code) {
-    title.textContent = "Missing code";
-    msg.innerHTML = "No authorization code. <a href=\"" + home + "\">Back to store</a>";
+    document.querySelector("h1").textContent = "Missing code";
+    document.querySelector("p").innerHTML = "No code from Discord. <a href=\"" + home + "\">Back to store</a>";
     return;
   }
-
-  fetch(BOT_API.replace(/\/$/, "") + "/oauth/discord", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ code: code }),
-  })
-    .then(r => r.json())
-    .then(data => {
-      if (!data.ok) throw new Error(data.error || "failed");
-      localStorage.setItem("azur_discord", JSON.stringify({
-        discord_id: data.discord_id,
-        username: data.username,
-        global_name: data.global_name,
-        avatar: data.avatar,
-      }));
-      title.textContent = "Connected!";
-      msg.innerHTML = "Signed in as <strong>" + (data.global_name || data.username) +
-        "</strong>. <a href=\"" + home + "\">Return to store</a> and open Checkout.";
-      setTimeout(function () { location.href = home; }, 1500);
-    })
-    .catch(e => {
-      title.textContent = "Could not connect";
-      msg.className = "err";
-      msg.innerHTML = (e.message || e) + "<br><a href=\"" + home + "\">Back to store</a>";
-    });
+  // Full-page navigation to the bot (works from HTTPS pages; fetch to HTTP is blocked)
+  var url = BOT_API.replace(/\/$/, "") + "/oauth/complete?code=" + encodeURIComponent(code)
+    + "&return=" + encodeURIComponent(home);
+  location.replace(url);
 })();
 </script>
 </body>
