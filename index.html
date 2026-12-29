@@ -97,6 +97,35 @@ main.wrap{gap:30px;padding-top:28px}
 @media(max-width:1050px){#products.shard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.brand-banner{border-radius:14px}.brand-banner img{max-height:none;object-fit:contain}#products.shard-grid{grid-template-columns:1fr}#products.shard-grid .product[data-cat="shards"] .art{height:200px;min-height:200px}#products.shard-grid .product[data-cat="shards"] .art img.shard-product-image{object-fit:cover}}
 
+
+/* Final AzurSMP key and bundle polish */
+#products.key-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px!important;align-items:stretch}
+#products.key-grid .product[data-cat="keys"]{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:1fr;min-height:170px;overflow:hidden;border-radius:18px;background:linear-gradient(145deg,#1b1230,#0d0918 76%);border:1px solid #49316a;box-shadow:0 14px 34px #0007}
+#products.key-grid .product[data-cat="keys"] .art{grid-column:1;grid-row:1;min-height:170px;height:100%;padding:12px;border:0;border-right:1px solid #39264f;background:radial-gradient(circle at 50% 50%,var(--key-glow,#9b61ff44),transparent 68%),linear-gradient(145deg,#1b1230,#0d0918)}
+#products.key-grid .product[data-cat="keys"] .art img{width:100%;height:142px;max-width:none;max-height:none;object-fit:contain;mix-blend-mode:normal;filter:drop-shadow(0 10px 16px #000a) drop-shadow(0 0 18px var(--key-glow,#9b61ff66))}
+#products.key-grid .product[data-product="common-key"]{--key-glow:#28f07877}
+#products.key-grid .product[data-product="gold-key"]{--key-glow:#ffc34c88}
+#products.key-grid .product[data-product="prime-key"]{--key-glow:#35aaff88}
+#products.key-grid .product[data-product="crimson-key"]{--key-glow:#ff405d88}
+#products.key-grid .product[data-product="amethyst-key"]{--key-glow:#b34cff99}
+#products.key-grid .product[data-cat="keys"] .info{grid-column:2;grid-row:1;padding:18px 18px 8px;align-self:center}
+#products.key-grid .product[data-cat="keys"] .buy{grid-column:2;grid-row:2;border:0;padding:0 18px 16px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+#products.key-grid .product[data-cat="keys"] .price b{font-size:22px}
+#products.key-grid .product[data-cat="keys"] .buy .mute{display:none}
+#products.key-grid .product[data-cat="keys"] .add{width:auto;min-width:116px;margin:0}
+.product[data-cat="bundles"]{grid-template-columns:minmax(0,1fr) 150px;grid-template-rows:180px auto;min-height:0;border-color:#65438e;background:linear-gradient(145deg,#1a102b,#0c0816 80%)}
+.product[data-cat="bundles"] .art{grid-column:1/-1;grid-row:1;height:180px;min-height:180px;padding:0;border:0;border-bottom:1px solid #39264f;background:radial-gradient(ellipse at 50% 80%,#8f4bff38,transparent 64%),linear-gradient(145deg,#211432,#0e0919)}
+.product[data-cat="bundles"] .art img{width:100%;height:180px;max-width:100%;object-fit:cover;object-position:center;filter:saturate(1.12) drop-shadow(0 10px 20px #0009)}
+.product[data-cat="bundles"] .info{grid-column:1;grid-row:2;padding:18px 20px;align-self:center}
+.product[data-cat="bundles"] .info h3{font-size:19px}
+.product[data-cat="bundles"] .info p{line-height:1.55}
+.product[data-cat="bundles"] .bundle-note{color:#d7baff!important;font-weight:800}
+.product[data-cat="bundles"] .buy{grid-column:2;grid-row:2;min-width:0;padding:18px 14px;border-left:1px solid #39264f;align-items:stretch}
+.product[data-cat="bundles"] .price b{font-size:24px;color:#f0ddff}
+@media(max-width:1100px){#products.key-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#products.key-grid{grid-template-columns:1fr}.product[data-cat="bundles"]{grid-template-columns:minmax(0,1fr) 125px;grid-template-rows:150px auto}.product[data-cat="bundles"] .art{height:150px;min-height:150px}.product[data-cat="bundles"] .art img{height:150px}.product[data-cat="bundles"] .info{padding:15px}.product[data-cat="bundles"] .buy{padding:14px 10px}}
+@media(max-width:520px){#products.key-grid .product[data-cat="keys"]{grid-template-columns:112px minmax(0,1fr);min-height:148px}#products.key-grid .product[data-cat="keys"] .art{min-height:148px}#products.key-grid .product[data-cat="keys"] .art img{height:120px}#products.key-grid .product[data-cat="keys"] .info{padding:13px 12px 5px}#products.key-grid .product[data-cat="keys"] .buy{padding:0 12px 12px;flex-wrap:wrap}#products.key-grid .product[data-cat="keys"] .add{min-width:100px;padding:10px 11px}.product[data-cat="bundles"]{grid-template-columns:minmax(0,1fr)}.product[data-cat="bundles"] .info{grid-column:1;grid-row:2}.product[data-cat="bundles"] .buy{grid-column:1;grid-row:3;border-left:0;border-top:1px solid #39264f;flex-direction:row;align-items:center;flex-wrap:wrap}.product[data-cat="bundles"] .add{width:auto;flex:1}}
+
 </style>
 </head>
 <body>
@@ -192,10 +221,9 @@ const PRODUCTS = [
   {cat:"keys",name:"Prime Key",desc:"Price per key.",price:2.39,type:"one-time"},
   {cat:"keys",name:"Crimson Key",desc:"Price per key.",price:2.49,type:"one-time"},
   {cat:"keys",name:"Amethyst Key",desc:"Price per key.",price:2.99,type:"one-time"},
-  {cat:"bundles",name:"Starter Bundle",desc:"500 Shards + 1 Common Key · Normally $0.58.",price:0.49,type:"bundle",note:"Save 16%"},
-  {cat:"bundles",name:"Miner Bundle",desc:"16 Cow Spawners + 500 Shards · Normally $2.29.",price:1.99,type:"bundle",note:"Save 13%"},
-  {cat:"bundles",name:"Dungeon Bundle",desc:"16 Skeleton Spawners + 3 Common Keys · Normally $4.87.",price:4.29,type:"bundle",note:"Save 12%"},
-  {cat:"bundles",name:"Royal Bundle",desc:"1,500 Shards + 1 Gold Key + 1 Prime Key · Normally $4.97.",price:4.49,type:"bundle",note:"Save 10%"}
+  {cat:"bundles",name:"Starter Bundle",desc:"Azur+ + 500 Shards + 16 Cow Spawners · Normally $3.58.",price:3.19,type:"bundle",note:"Save 11% · Great value"},
+  {cat:"bundles",name:"Premium Bundle",desc:"Azur++ + 1,500 Shards + 16 Skeleton Spawners + 5 Prime Keys · Normally $18.93.",price:16.99,type:"bundle",note:"Save 10% · Most popular"},
+  {cat:"bundles",name:"Ultimate Bundle",desc:"Azur+++ + 4,000 Shards + 32 Iron Golem Spawners + 10 Amethyst Keys · Normally $43.39.",price:38.99,type:"bundle",note:"Save 10% · Best deal"}
 ];
 
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
@@ -206,6 +234,7 @@ const money = v => new Intl.NumberFormat("en-US", { style: "currency", currency 
 const avatarUrl = name => `https://mc-heads.net/avatar/${encodeURIComponent(name)}/64`;
 function render() {
   $("#products").classList.toggle("shard-grid", cat === "shards");
+  $("#products").classList.toggle("key-grid", cat === "keys");
   $("#cats").innerHTML = CATS.map(([id,label,icon]) => `<button data-c="${id}" aria-current="${id === cat}"><span>${icon}</span>${label}</button>`).join("");
   const [, label] = CATS.find(c => c[0] === cat);
   $("#title").textContent = label;
@@ -218,7 +247,7 @@ function render() {
     const artMap = {
       "Cow Spawner":"azur-assets/spawner-fire.webp","Spider Spawner":"azur-assets/spawner-fire.webp","Skeleton Spawner":"azur-assets/spawner-fire.webp","Creeper Spawner":"azur-assets/spawner-fire.webp","Blaze Spawner":"azur-assets/spawner-fire.webp","Iron Golem Spawner":"azur-assets/spawner-fire.webp",
       "Common Key":"azur-assets/common-key.png","Gold Key":"azur-assets/gold-key.png","Prime Key":"azur-assets/prime-key.png","Crimson Key":"azur-assets/crimson-key.png","Amethyst Key":"azur-assets/amethyst-key.png",
-      "Starter Bundle":"azur-assets/starter-bundle.webp","Miner Bundle":"azur-assets/miner-bundle.webp","Dungeon Bundle":"azur-assets/dungeon-bundle.webp","Royal Bundle":"azur-assets/royal-bundle.webp"
+      "Starter Bundle":"azur-assets/starter-bundle.webp","Premium Bundle":"azur-assets/premium-bundle.webp","Ultimate Bundle":"azur-assets/ultimate-bundle.webp"
     };
     const icon = p.cat === "ranks" ? "♛" : p.cat === "shards" ? "✦" : p.cat === "spawners" ? "▦" : p.cat === "keys" ? "⚿" : "✧";
     const mobIcons = {"Cow Spawner":"🐄","Spider Spawner":"🕷️","Skeleton Spawner":"💀","Creeper Spawner":"☠️","Blaze Spawner":"🔥","Iron Golem Spawner":"🛡️"};
