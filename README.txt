@@ -1,10 +1,11 @@
-AzurSMP Premium Store – repaired build
+AzurSMP Store — rank and spawner artwork update
 
-Upload index.html and the complete azur-assets folder together to your site.
-Do not upload index.html by itself: product artwork is loaded from azur-assets/.
+Replace the repository's index.html and azur-assets folder with the contents of this package.
 
-This build restores the hero/banner, removes the checkerboard spawner background,
-uses individual mob markers for each spawner, restores the key artwork, adds four
-custom bundle images, and switches the catalogue to premium purple product cards.
+Changes:
+- Azur+, Azur++, and Azur+++ now display the existing AzurSMP logo artwork.
+- Spawners now use the supplied transparent Spawner_with_fire.webp artwork.
+- Each spawner type has its own subtle accent glow and mob badge for easier recognition.
+- Existing premium purple theme, hero banner, bundles, prices, cart, and product categories are preserved.
 
-Payment processing and server-side delivery still require a payment provider/backend.
+Keep index.html beside the azur-assets folder.

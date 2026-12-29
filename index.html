@@ -62,6 +62,41 @@ main.wrap{gap:30px;padding-top:28px}
 @media(max-width:760px){#products{grid-template-columns:1fr}.hero{padding:30px 26px;gap:28px;flex-direction:column;align-items:stretch}.hero-actions{grid-template-columns:1fr 1fr}.hero-orb{right:-100px;top:20%}}
 @media(max-width:520px){.hero h1{font-size:36px}.hero-actions{grid-template-columns:1fr}.product{grid-template-columns:minmax(0,1fr) 120px;grid-template-rows:155px auto}.art{height:155px;min-height:155px}.art img{height:125px}.product[data-cat="bundles"] .art img{height:155px}.info{padding:16px 14px}.buy{min-width:0;padding:14px 11px}.price b{font-size:20px}.add{min-width:0;padding:11px 8px}.qty-options{gap:3px}.qty-options button{font-size:12px}}
 
+
+/* Rank and spawner artwork refinement */
+.product[data-cat="ranks"] .art{background:radial-gradient(circle at 50% 58%,#9b68ff35 0,transparent 58%),linear-gradient(145deg,#211735,#100b1c)}
+.product[data-cat="ranks"] .art .rank-logo{width:116px;height:116px;object-fit:contain;filter:drop-shadow(0 12px 24px #9a67ff66);image-rendering:auto}
+.product[data-cat="spawners"] .spawner-art{isolation:isolate;background:radial-gradient(ellipse at 50% 65%,var(--mob-glow,#a76cff55) 0,transparent 58%),linear-gradient(145deg,#211735,#100b1c)}
+.product[data-product="cow-spawner"] .spawner-art{--mob-glow:#79c76b66}
+.product[data-product="spider-spawner"] .spawner-art{--mob-glow:#a95bdb66}
+.product[data-product="skeleton-spawner"] .spawner-art{--mob-glow:#c7d4e766}
+.product[data-product="creeper-spawner"] .spawner-art{--mob-glow:#6bdc8266}
+.product[data-product="blaze-spawner"] .spawner-art{--mob-glow:#ff8b3d77}
+.product[data-product="iron-golem-spawner"] .spawner-art{--mob-glow:#d5a4ff77}
+.product[data-cat="spawners"] .spawner-product-image{position:relative;z-index:1;width:190px;height:174px;max-width:90%;max-height:174px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 13px 13px #000b) drop-shadow(0 0 14px var(--mob-glow,#a76cff55));transition:transform .25s ease}
+.product[data-cat="spawners"]:hover .spawner-product-image{transform:translateY(-4px) scale(1.045)}
+.product[data-cat="spawners"] .mob-badge{position:absolute;z-index:2;right:18px;bottom:14px;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#100b1ddd;border:1px solid #a77bdb66;box-shadow:0 5px 18px #0008;font-size:19px}
+.product[data-cat="spawners"] .art:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff0b;border-radius:13px;pointer-events:none}
+@media(max-width:600px){.product[data-cat="ranks"] .art .rank-logo{width:100px;height:100px}.product[data-cat="spawners"] .spawner-product-image{height:150px}}
+
+/* User-requested banner and shard catalog refinement */
+.brand-banner{width:100%;overflow:hidden;border-radius:22px;border:1px solid #5c3b83;background:#090510;box-shadow:0 24px 75px #0009;margin:0 0 -8px}
+.brand-banner img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;object-position:center}
+.hero{margin-top:0}
+#products.shard-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px!important;align-items:stretch}
+#products.shard-grid .product[data-cat="shards"]{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border-radius:17px;background:linear-gradient(155deg,#102b35,#0b1c25 78%);border:1px solid #284b57;box-shadow:0 12px 34px #0005;transition:transform .2s,border-color .2s,box-shadow .2s}
+#products.shard-grid .product[data-cat="shards"]:hover{transform:translateY(-4px);border-color:#9b6bff;box-shadow:0 18px 40px #6e35ba30}
+#products.shard-grid .product[data-cat="shards"] .art{display:block;padding:0;height:215px;min-height:215px;overflow:hidden;border:0;border-bottom:1px solid #31515a;background:radial-gradient(ellipse at 50% 65%,#7137ad30,transparent 62%),linear-gradient(145deg,#123541,#09232c)}
+#products.shard-grid .product[data-cat="shards"] .art img.shard-product-image{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;filter:saturate(1.08) drop-shadow(0 10px 16px #8b35ff55)}
+#products.shard-grid .product[data-cat="shards"] .info{padding:19px 21px 8px;min-height:62px}
+#products.shard-grid .product[data-cat="shards"] .info h3{font-size:21px;margin:0}
+#products.shard-grid .product[data-cat="shards"] .buy{margin-top:auto;padding:13px 21px 20px;border:0;gap:7px}
+#products.shard-grid .product[data-cat="shards"] .price b{font-size:27px;color:#f1d8ff}
+#products.shard-grid .product[data-cat="shards"] .buy .mute{font-size:11px}
+#products.shard-grid .product[data-cat="shards"] .add{margin-top:7px}
+@media(max-width:1050px){#products.shard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.brand-banner{border-radius:14px}.brand-banner img{max-height:none;object-fit:contain}#products.shard-grid{grid-template-columns:1fr}#products.shard-grid .product[data-cat="shards"] .art{height:200px;min-height:200px}#products.shard-grid .product[data-cat="shards"] .art img.shard-product-image{object-fit:cover}}
+
 </style>
 </head>
 <body>
@@ -82,7 +117,8 @@ main.wrap{gap:30px;padding-top:28px}
 </div>
 
 <main class="wrap">
-  <section class="hero" aria-label="AzurSMP server banner">
+  <section class="brand-banner" aria-label="AzurSMP banner"><img src="azur-assets/azur-banner.png" alt="AzurSMP — purple space logo banner" fetchpriority="high"></section>
+  <section class="hero" aria-label="AzurSMP server information">
     <div class="hero-copy">
       <span class="hero-kicker"><i></i> THE OFFICIAL AZURSMP STORE</span>
       <h1>YOUR NEXT <em>ADVENTURE</em><br>STARTS HERE.</h1>
@@ -140,11 +176,11 @@ const PRODUCTS = [
   {cat:"ranks",name:"Azur+",desc:"3 extra homes",price:1.29,type:"one-time"},
   {cat:"ranks",name:"Azur++",desc:"7 extra homes",price:2.19,type:"one-time"},
   {cat:"ranks",name:"Azur+++",desc:"17 extra homes",price:2.99,type:"one-time"},
-  {cat:"shards",name:"500 Shards",desc:"A little boost to get started.",price:0.29,type:"one-time"},
-  {cat:"shards",name:"1,500 Shards",desc:"More shards for your next upgrade.",price:0.79,type:"one-time"},
-  {cat:"shards",name:"4,000 Shards",desc:"A bigger stash for your adventures.",price:1.50,type:"one-time"},
-  {cat:"shards",name:"10,000 Shards",desc:"Stock up and unlock more.",price:3.00,type:"one-time"},
-  {cat:"shards",name:"24,000 Shards",desc:"The best value shard pack.",price:6.50,type:"one-time"},
+  {cat:"shards",name:"500 Shards",desc:"",price:0.29,type:"one-time"},
+  {cat:"shards",name:"1,500 Shards",desc:"",price:0.79,type:"one-time"},
+  {cat:"shards",name:"4,000 Shards",desc:"",price:1.50,type:"one-time"},
+  {cat:"shards",name:"10,000 Shards",desc:"",price:3.00,type:"one-time"},
+  {cat:"shards",name:"24,000 Shards",desc:"",price:6.50,type:"one-time"},
   {cat:"spawners",name:"Cow Spawner",desc:"Pack of 16 · Bulk discounts available.",price:2.00,type:"spawner"},
   {cat:"spawners",name:"Spider Spawner",desc:"Pack of 16 · Bulk discounts available.",price:3.00,type:"spawner"},
   {cat:"spawners",name:"Skeleton Spawner",desc:"Pack of 16 · Bulk discounts available.",price:4.00,type:"spawner"},
@@ -169,6 +205,7 @@ let spawnerQty = {};
 const money = v => new Intl.NumberFormat("en-US", { style: "currency", currency }).format(v * RATES[currency]);
 const avatarUrl = name => `https://mc-heads.net/avatar/${encodeURIComponent(name)}/64`;
 function render() {
+  $("#products").classList.toggle("shard-grid", cat === "shards");
   $("#cats").innerHTML = CATS.map(([id,label,icon]) => `<button data-c="${id}" aria-current="${id === cat}"><span>${icon}</span>${label}</button>`).join("");
   const [, label] = CATS.find(c => c[0] === cat);
   $("#title").textContent = label;
@@ -179,15 +216,16 @@ function render() {
     const total = p.type === "spawner" ? Math.round(p.price * multiplier * (multiplier===2 ? 0.90 : multiplier===4 ? 0.80 : 1) * 100) / 100 : p.price;
     const discount = p.type === "spawner" && qty > 16 ? Math.round((1-(total/(p.price*multiplier)))*100) : 0;
     const artMap = {
-      "Cow Spawner":"azur-assets/spawner.png","Spider Spawner":"azur-assets/spawner.png","Skeleton Spawner":"azur-assets/spawner.png","Creeper Spawner":"azur-assets/spawner.png","Blaze Spawner":"azur-assets/spawner.png","Iron Golem Spawner":"azur-assets/spawner.png",
+      "Cow Spawner":"azur-assets/spawner-fire.webp","Spider Spawner":"azur-assets/spawner-fire.webp","Skeleton Spawner":"azur-assets/spawner-fire.webp","Creeper Spawner":"azur-assets/spawner-fire.webp","Blaze Spawner":"azur-assets/spawner-fire.webp","Iron Golem Spawner":"azur-assets/spawner-fire.webp",
       "Common Key":"azur-assets/common-key.png","Gold Key":"azur-assets/gold-key.png","Prime Key":"azur-assets/prime-key.png","Crimson Key":"azur-assets/crimson-key.png","Amethyst Key":"azur-assets/amethyst-key.png",
       "Starter Bundle":"azur-assets/starter-bundle.webp","Miner Bundle":"azur-assets/miner-bundle.webp","Dungeon Bundle":"azur-assets/dungeon-bundle.webp","Royal Bundle":"azur-assets/royal-bundle.webp"
     };
     const icon = p.cat === "ranks" ? "♛" : p.cat === "shards" ? "✦" : p.cat === "spawners" ? "▦" : p.cat === "keys" ? "⚿" : "✧";
     const mobIcons = {"Cow Spawner":"🐄","Spider Spawner":"🕷️","Skeleton Spawner":"💀","Creeper Spawner":"☠️","Blaze Spawner":"🔥","Iron Golem Spawner":"🛡️"};
-    const art = artMap[p.name] ? `<img src="${artMap[p.name]}" alt="${p.name}" loading="lazy">` : `<span class="fallback-art">${icon}</span>`;
+    const shardArt = {"500 Shards":"azur-assets/shards-500.webp","1,500 Shards":"azur-assets/shards-1500.webp","4,000 Shards":"azur-assets/shards-4000.webp","10,000 Shards":"azur-assets/shards-10000.webp","24,000 Shards":"azur-assets/shards-24000.webp"};
+    const art = p.cat === "ranks" ? `<img class="rank-logo" src="${LOGO}" alt="AzurSMP logo" loading="lazy">` : p.cat === "shards" ? `<img class="shard-product-image" src="${shardArt[p.name]}" alt="${p.name} purple shard artwork" loading="lazy">` : artMap[p.name] ? `<img class="${p.type === "spawner" ? "spawner-product-image" : ""}" src="${artMap[p.name]}" alt="${p.name}" loading="lazy">` : `<span class="fallback-art">${icon}</span>`;
     const mob = p.type === "spawner" ? `<span class="mob-badge" aria-hidden="true">${mobIcons[p.name] || "▦"}</span>` : "";
-    return `<article class="product box" data-cat="${p.cat}"><div class="art" aria-hidden="true">${art}${mob}</div><div class="info"><h3>${p.name}</h3><p>${p.desc}</p>${p.note?`<p class="bundle-note">${p.note}</p>`:""}${p.type==="spawner"?`<div class="qty-options" aria-label="Spawner quantity">${[16,32,64].map(n=>`<button data-qty="${i}" data-value="${n}" aria-pressed="${qty===n}">${n}×</button>`).join("")}</div>`:""}</div><div class="buy"><div class="price"><b>${money(total)}</b>${discount?`<span class="tag">−${discount}%</span>`:""}</div><p class="mute">${p.type==="spawner"?`${money(p.price/16)} per spawner · ${qty} total`:p.type==="bundle"?"Bundle deal":"USD · one-time"}</p><button class="pri add" data-add="${i}">Add to cart</button></div></article>`;
+    return `<article class="product box" data-cat="${p.cat}" data-product="${p.name.toLowerCase().replaceAll(" ","-")}"><div class="art ${p.type === "spawner" ? "spawner-art" : ""}" aria-hidden="true">${art}${mob}</div><div class="info"><h3>${p.name}</h3>${p.desc?`<p>${p.desc}</p>`:""}${p.note?`<p class="bundle-note">${p.note}</p>`:""}${p.type==="spawner"?`<div class="qty-options" aria-label="Spawner quantity">${[16,32,64].map(n=>`<button data-qty="${i}" data-value="${n}" aria-pressed="${qty===n}">${n}×</button>`).join("")}</div>`:""}</div><div class="buy"><div class="price"><b>${money(total)}</b>${discount?`<span class="tag">−${discount}%</span>`:""}</div><p class="mute">${p.type==="spawner"?`${money(p.price/16)} per spawner · ${qty} total`:p.type==="bundle"?"Bundle deal":"USD · one-time"}</p><button class="pri add" data-add="${i}">Add to cart</button></div></article>`;
   }).join("");
   $("#count").textContent = cart.length;
   $("#items").innerHTML = cart.length ? cart.map((item,i)=>`<div class="line"><span>${item.name}<small class="mute"> · ${item.qtyLabel}</small></span><span>${money(item.price)} <button data-remove="${i}" aria-label="Remove">🗑</button></span></div>`).join("") : '<p class="mute">Your cart is empty.</p>';
