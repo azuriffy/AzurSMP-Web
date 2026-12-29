@@ -452,12 +452,27 @@ footer .footer-bottom a:hover{color:#c4b0e8}
 }
 .product-actions .add:hover{filter:brightness(1.08)}
 .product-actions .details,
-.buy > .details{
-  padding:10px 14px;background:transparent;
-  border:1px solid #4a3568;color:#d4c4f0;border-radius:10px;
-  font-weight:700;white-space:nowrap;cursor:pointer;
+.buy > .details,
+.rank-actions .details{
+  padding:10px 16px;
+  min-width:88px;
+  background:#1a1328;
+  border:1px solid #6b4f9a;
+  color:#f0e6ff;
+  border-radius:10px;
+  font-weight:700;
+  font-size:13px;
+  white-space:nowrap;
+  cursor:pointer;
+  flex-shrink:0;
 }
-.product-actions .details:hover{border-color:#7b5cb0;background:#ffffff08}
+.product-actions .details:hover,
+.buy > .details:hover,
+.rank-actions .details:hover{
+  border-color:#a879ff;
+  background:#2a1c42;
+  color:#fff;
+}
 
 /* Spawner qty pills more like template */
 .qty-options{
@@ -474,6 +489,32 @@ footer .footer-bottom a:hover{color:#c4b0e8}
 /* Details dialog works for non-ranks too */
 dialog.rank-details-dialog .rd-logo{
   max-width:120px;max-height:100px;object-fit:contain;
+}
+
+.rd-expand{display:none!important}
+
+/* Key & compact cards: keep actions visible */
+#products.key-grid .product .buy,
+#products.shard-grid .product .buy{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
+  padding:12px 14px;
+}
+#products.key-grid .product-actions,
+#products.shard-grid .product-actions{
+  flex-wrap:nowrap;
+  width:100%;
+}
+#products.key-grid .product-actions .add,
+#products.shard-grid .product-actions .add{
+  flex:1;
+  min-width:0;
+}
+#products.key-grid .product-actions .details,
+#products.shard-grid .product-actions .details{
+  flex:0 0 auto;
 }
 
 </style>
@@ -668,7 +709,6 @@ dialog.rank-details-dialog .rd-logo{
   <button class="close" aria-label="Close">×</button>
   <div class="rd-header">
     <img class="rd-logo" src="" alt="" id="rankDetailsLogo">
-    <button class="rd-expand" type="button" aria-label="Expand">+</button>
   </div>
   <h2 id="rankDetailsTitle">Rank details</h2>
   <div id="rankDetailsCopy"></div>
