@@ -632,6 +632,9 @@ dialog.rank-details-dialog .rd-logo{
   }
 }
 
+.pay-opt{background:#1a1228;border:1px solid #3d2a5c;color:#c8bce0;border-radius:10px;padding:10px 8px;cursor:pointer;font-size:13px;font-weight:600}
+.pay-opt[aria-pressed="true"]{border-color:#a78bfa;background:#2a1548;color:#f3eefc;box-shadow:0 0 0 1px #7c3aed55}
+.pay-opt:hover{border-color:#6d28d9}
 </style>
 </head>
 <body>
@@ -808,6 +811,12 @@ dialog.rank-details-dialog .rd-logo{
   <p class="mute" style="margin:12px 0 8px">Sign in with Discord, then checkout. Staff get a private purchase ticket automatically.</p>
   <div id="discordStatus" style="margin:10px 0;font-size:13px;color:#c8bce0"></div>
   <button type="button" class="pri" id="discordConnectBtn" style="width:100%;margin-bottom:10px;background:linear-gradient(180deg,#5865F2,#4752C4)!important;color:#fff!important;border:0">Connect Discord</button>
+  <label class="mute" style="display:block;margin:12px 0 6px;font-size:12px">Payment method</label>
+  <div class="pay-methods" id="payMethods" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+    <button type="button" class="pay-opt" data-pay="Card" aria-pressed="true">💳 Card</button>
+    <button type="button" class="pay-opt" data-pay="PayPal" aria-pressed="false">PayPal</button>
+    <button type="button" class="pay-opt" data-pay="Crypto" aria-pressed="false">Crypto</button>
+  </div>
   <p class="mute" id="checkoutStatus" style="min-height:1.2em"></p>
   <button class="pri" id="checkoutBtn" style="width:100%">Checkout</button>
 </div>
@@ -888,6 +897,7 @@ try {
   const savedCart = JSON.parse(localStorage.getItem("azur_cart") || "[]");
   if (Array.isArray(savedCart) && savedCart.length) cart = savedCart;
 } catch (e) {}
+let paymentMethod = "Card";
 function persistCart() {
   try { localStorage.setItem("azur_cart", JSON.stringify(cart)); } catch (e) {}
 }
@@ -1222,12 +1232,21 @@ async function submitCheckout() {
     total: String(Math.round(total * 100) / 100),
     currency: currency || "USD",
     items_b64: itemsB64,
+    payment_method: paymentMethod || "Card",
   });
   const url = BOT_API_URL.replace(/\/$/, "") + "/purchase/nav?" + params.toString();
   try { localStorage.setItem("azur_last_checkout", itemsJson); } catch (e) {}
   // Do NOT clear cart here — only clear after successful ticket (?checkout=ok)
   location.href = url;
 }
+
+document.getElementById("payMethods")?.addEventListener("click", (e) => {
+  const btn = e.target.closest(".pay-opt");
+  if (!btn) return;
+  paymentMethod = btn.getAttribute("data-pay") || "Card";
+  document.querySelectorAll(".pay-opt").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+});
+
 document.getElementById("checkoutBtn")?.addEventListener("click", submitCheckout);
 document.getElementById("discordConnectBtn")?.addEventListener("click", startDiscordOAuth);
 
